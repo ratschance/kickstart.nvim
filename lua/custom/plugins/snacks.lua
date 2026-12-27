@@ -92,7 +92,6 @@ Snacks.setup {
   },
 }
 
-vim.keymap.set('n', [[<C-p>]], function() Snacks.picker.projects() end, { desc = 'Select Project' })
 vim.keymap.set({ 'n', 'v' }, '<leader>gb', function() Snacks.gitbrowse() end, { desc = 'Git Browse' })
 vim.keymap.set('n', '<leader>gg', function() Snacks.lazygit() end, { desc = 'Lazygit' })
 vim.keymap.set({ 'n', 't' }, [[<C-\>]], function() Snacks.terminal.toggle() end, { desc = 'Toggle Terminal' })
