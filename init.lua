@@ -732,6 +732,7 @@ do
       settings = {
         gopls = {
           gofumpt = true,
+          templateExtensions = { 'gotmpl' },
           codelenses = {
             gc_details = false,
             generate = true,
@@ -766,6 +767,7 @@ do
       },
     },
     yamlls = {
+      filetypes = { 'yaml' },
       capabilities = {
         textDocument = {
           foldingRange = {
@@ -786,9 +788,7 @@ do
     terraformls = {
       filetypes = { 'terraform', 'terraform-vars' },
     },
-    tilt_ls = {
-      filetypes = { 'Tiltfile', 'tiltfile' },
-    },
+    tilt_ls = {},
     stylua = {},
     lua_ls = {
       on_init = function(client)

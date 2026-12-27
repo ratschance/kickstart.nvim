@@ -80,6 +80,7 @@ Snacks.setup {
   },
   image = {
     enabled = true,
+    math = { enabled = false },
     convert = {
       notify = true,
     },

@@ -1,6 +1,6 @@
 vim.opt.termguicolors = true      -- set up truecolors
 vim.opt.modeline = false          -- modeline parses vimoptions from a comment in a  file. no ty
-vim.opt.colorcolumn = { 80, 120 } -- column guides
+vim.opt.colorcolumn = { "80", "120" } -- column guides
 vim.opt.relativenumber = true
 vim.opt.winborder = "rounded"
 vim.g.have_nerd_font = true
@@ -41,16 +41,17 @@ vim.keymap.set('v', 'K', ":m '<-2<CR>gv=gv")
 
 -- extra filetype mappings
 vim.filetype.add {
+  extension = { gotmpl = 'gotmpl' },
   pattern = {
-    ['.*/tiltfile'] = 'starlark',
     ['.*/templates/.*%.ya?ml'] = 'helm',
     ['.*/templates/.*%.tpl'] = 'helm',
     ['helmfile.*%.ya?ml'] = 'helm',
   }
 }
 
--- use the gotmpl treesitter parser for helm files
+-- Share parsers without changing the filetypes used by language servers.
 vim.treesitter.language.register('gotmpl', 'helm')
+vim.treesitter.language.register('starlark', 'tiltfile')
 
 -- toggle virtual lines for diagnostics
 vim.keymap.set('n', '<leader>tv', function()
